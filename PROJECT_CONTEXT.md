@@ -235,3 +235,9 @@ ThermalAtlas ist eine native macOS-Menüleisten-App für Apple-Silicon-Macs. Sie
 - Die englische und deutsche README-Funktionsliste wurde mit Final 1.2.0 abgeglichen und von 15 auf genau zehn Kernpunkte gekürzt. Die vollständigen Funktionsübersichten enthalten weiterhin die Bedienungs-, Sensor-, Fenster- und Datenschutzdetails; der Link darunter benennt diese Vertiefungen ausdrücklich.
 - Die getrennten CPU-/GPU- und Laufwerksabfragen wurden als bislang fehlender Detailpunkt in beide Features-Dateien aufgenommen. Die übrigen bisherigen README-Funktionsangaben waren dort bereits beschrieben. Der Quellenabgleich bestätigte den getrennten Aktualisierungsablauf.
 - Die neuen englischen Texte wurden mit `humanizer`, die deutschen mit `ki-spuren-entfernen` überarbeitet. Es handelt sich ausschließlich um Dokumentation auf `main`; App-Quellen, Handbücher, Version, Release-Tag und Downloads bleiben unverändert. Die offenen Aufgaben in `NEXT_STEPS.md` bleiben bestehen.
+
+## Chat-Vorbereitung am 11. Oktober 2026
+
+- Dieser getrennte Final-Checkout steht auf `main` bei `9ace336` und entspricht dem geprüften Remote-Stand. Final 1.2.0 ist veröffentlicht, Tag `v1.2.0`, Release-Commit `c6ae86e`.
+- Beide README-Dateien zeigen die zehn wichtigsten Funktionen; weitere Funktionen stehen in den zweisprachigen Feature-Übersichten. Beide Handbuch-PDFs haben fünfzehn Seiten. Der öffentliche Final-Status in Profil und Portfolio steht noch auf 1.1.0; dieser Abgleich bleibt in `NEXT_STEPS.md` offen.
+- Für die Chat-Vorbereitung wurde ausschließlich diese Kontextdatei lokal ergänzt. Die geprüften Release-Artefakte bleiben unverändert; Tests und Builds wurden nicht erneut ausgeführt.
