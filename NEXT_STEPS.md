@@ -15,7 +15,6 @@
 - GPU-Verfügbarkeit weiter beobachten: Laut Rückmeldung vom 6. Oktober 2026 sind aktuell keine weiteren Ausfälle aufgefallen. Nur bei einem erneuten Ausfall gezielt in einem Debug-Dev-Lauf die IOKit-Rückgabecodes und verfügbaren Antworten je GPU-Schlüssel erfassen; keine erfundenen Ersatzwerte anzeigen.
 - Falls wiederholbare SwiftUI-Previews für die Temperaturansicht benötigt werden, zuerst ausdrücklich entscheiden, ob das Xcode-Build-Layout des Executable-Targets mit `ENABLE_DEBUG_DYLIB=YES` angepasst werden darf. Ohne diese Änderung kann Xcode die Previews nicht ausführen.
 
-- Öffentlichen Beta-Status im Schrotty74-Profil und Portfolio nach Veröffentlichung auf 1.2.0-beta.7 abgleichen; bei der Prüfung am 6. Oktober 2026 nennen Profil und Portfolio bereits Beta.6.
 
 ## Spätere Wartungsaufgabe
 

@@ -202,3 +202,10 @@ ThermalAtlas ist eine native macOS-Menüleisten-App für Apple-Silicon-Macs. Sie
 - Die bereits sprachlich überarbeiteten Feature-Abschnitte der Final-README wurden gezielt in beide Beta-READMEs übernommen: genau zehn Kernfunktionen mit Link auf die vollständige branchspezifische Funktionsübersicht. Die englischen Texte verwenden `humanizer`, die deutschen `ki-spuren-entfernen`.
 - Beide Beta-Features-Dateien enthalten zusätzlich den Hinweis auf getrennte CPU-/GPU- und Laufwerksabfragen. Alle anderen Details der bisherigen README-Liste bleiben dort bereits beschrieben. Die Beta-Kennung bleibt 1.2.0-beta.7; der stabile Versionshinweis in den READMEs nennt jetzt die veröffentlichte Final 1.2.0.
 - Der vorherige Dokumentations-Commit `6d01eed` hat gemäß Final-Regel nur beide Handbücher, PDFs und ihren Generator aus Final 1.2.0 synchronisiert. App-Quellen, Beta-Version, Tag und Downloads wurden dabei nicht geändert und bleiben auch bei diesem README-Nachtrag unverändert. Die offenen Bedienprüfungen in `NEXT_STEPS.md` bleiben bestehen.
+
+## Chat-Vorbereitung am 11. Oktober 2026
+
+- Dieser Checkout steht auf `beta` bei `1423e51` und entspricht dem geprüften Remote-Stand. Neueste veröffentlichte Beta ist 1.2.0-beta.7, Tag `v1.2.0-beta.7`, Release-Commit `3d2fda3`.
+- Die README-Dateien enthalten die zehn wichtigsten Funktionen; die vollständigen Übersichten stehen in `FEATURES.md` und `FEATURES.de.md`. Final 1.2.0 ist veröffentlicht. Die neueren Final-Handbücher mit je fünfzehn PDF-Seiten wurden bereits gezielt als Commit `6d01eed` übernommen; Beta-Quellen, Version und Downloads bleiben unverändert.
+- Der öffentliche Beta-Status in Profil und Portfolio ist auf Beta.7 aktualisiert. Der erledigte Punkt wurde aus `NEXT_STEPS.md` entfernt. Der Final-Status dort steht noch auf 1.1.0.
+- Für die Chat-Vorbereitung wurden ausschließlich Kontextdateien lokal geändert. Es gab keinen Build, Commit, Push oder neue Veröffentlichung.
