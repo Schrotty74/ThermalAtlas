@@ -38,7 +38,22 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     var alertThresholdTitle: String { self == .english ? "Warning Threshold" : "Warnschwelle" }
     var temperatureHistoryTitle: String { self == .english ? "Temperature History" : "Temperaturverlauf" }
     var systemContextTitle: String { self == .english ? "System Context" : "Systemkontext" }
-    var systemContextHint: String { self == .english ? "This section shows CPU load, fan speeds, memory usage and power status on your Mac. Temperature readings are in the cards above." : "Dieser Bereich zeigt Auslastung, Lüfterdrehzahlen, Speicher und Energiezustand deines Macs. Temperaturwerte stehen in den Karten darüber." }
+    var cpuPowerTitle: String { self == .english ? "CPU Power" : "CPU-Leistung" }
+    var gpuLoadTitle: String { self == .english ? "GPU Load" : "GPU-Last" }
+    var gpuLoadHint: String {
+        self == .english
+            ? "Device utilization reported by the GPU driver. Readings can differ if another GPU monitor is running."
+            : "Vom GPU-Treiber gemeldete Geräteauslastung. Ein weiterer GPU-Monitor kann den Messwert beeinflussen."
+    }
+    var gpuPowerTitle: String { self == .english ? "GPU Power" : "GPU-Leistung" }
+    var neuralEnginePowerTitle: String { self == .english ? "ANE Power" : "ANE-Leistung" }
+    var neuralEngineMemoryRequestTitle: String { self == .english ? "ANE Memory" : "ANE-Speicher" }
+    var neuralEngineMemoryRequestHint: String {
+        self == .english
+            ? "Share of the sampling interval spent in ANE memory request state F2."
+            : "Anteil des Messintervalls in der ANE-Speicheranforderungsstufe F2."
+    }
+    var systemContextHint: String { self == .english ? "This section shows CPU and GPU load, CPU, GPU and Neural Engine power, fan speeds, memory usage and power status on your Mac. Temperature readings are in the cards above." : "Dieser Bereich zeigt CPU- und GPU-Auslastung, Leistung von CPU, GPU und Neural Engine, Lüfterdrehzahlen, Speicher und Energiezustand deines Macs. Temperaturwerte stehen in den Karten darüber." }
     var cpuLoadTitle: String { self == .english ? "CPU Load" : "CPU-Last" }
     var fanHistoryTitle: String { self == .english ? "Fan History" : "Lüfterverlauf" }
     var minuteAveragesTitle: String { self == .english ? "Minute averages" : "Minutenmittelwerte" }

@@ -2,6 +2,22 @@
 
 All notable user-visible changes are documented here in English. Development builds remain local; public releases and prereleases are announced through GitHub Releases.
 
+## 1.3.0
+
+### Added
+
+- GPU load in System Context, read from IOAccelerator device utilization. The driver-reported percentage may differ when another GPU monitor is running.
+- CPU, GPU and Neural Engine power in watts, plus the share of the interval spent in ANE memory-request state F2. Power counters use AppleT6050CLPC and ANE memory-request activity uses the separate PMP0 / DCS Floor / ANE-DCS-BW IOReport channel. Both readings are available on macOS 27 and were tested on M5 Max; unsupported readings remain unavailable. ANE memory-request activity is not ANE compute utilization or RAM use.
+- A `LoadTests` folder with controlled CPU, GPU, ANE and combined load scripts, plus a compute-heavy combined test. Durations range from 1 to 600 seconds, with a 60-second default. The ANE test downloads Apple's Core ML model; the compute-heavy test requires newer Xcode tools.
+
+### Privacy
+
+- Load, power and ANE memory-request readings are displayed locally and are not stored. The app needs no administrator access or helper process for these measurements.
+
+### Documentation
+
+- Updated the bilingual README, feature overview, manuals, privacy reports and security policies for Final 1.3.0.
+
 ## 1.2.0
 
 ### Added

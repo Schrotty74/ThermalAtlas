@@ -956,7 +956,10 @@ private struct ThermalSystemContext: View {
             .foregroundStyle(palette.secondary)
 
             LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: compact ? 7 : 10), count: compact ? 2 : 3),
+                columns: Array(
+                    repeating: GridItem(.flexible(), spacing: compact ? 7 : 10, alignment: .topLeading),
+                    count: compact ? 2 : 3
+                ),
                 alignment: .leading,
                 spacing: compact ? 7 : 10
             ) {
@@ -966,6 +969,14 @@ private struct ThermalSystemContext: View {
                     symbol: "chart.bar.fill",
                     tint: palette.cpu
                 )
+                contextItem(
+                    title: language.gpuLoadTitle,
+                    value: percentText(context.gpuUsagePercent, fractionDigits: 0),
+                    symbol: "chart.bar.fill",
+                    tint: palette.gpu
+                )
+                .help(language.gpuLoadHint)
+                .accessibilityHint(language.gpuLoadHint)
                 if context.fanSpeeds.isEmpty {
                     contextItem(
                         title: language.fanSpeedTitle,
@@ -996,6 +1007,32 @@ private struct ThermalSystemContext: View {
                     symbol: "leaf.fill",
                     tint: context.isLowPowerModeEnabled ? .green : palette.secondary
                 )
+                contextItem(
+                    title: language.cpuPowerTitle,
+                    value: wattageText(context.cpuPowerWatts),
+                    symbol: "bolt.fill",
+                    tint: palette.cpu
+                )
+                contextItem(
+                    title: language.gpuPowerTitle,
+                    value: wattageText(context.gpuPowerWatts),
+                    symbol: "bolt.fill",
+                    tint: palette.gpu
+                )
+                contextItem(
+                    title: language.neuralEnginePowerTitle,
+                    value: wattageText(context.neuralEnginePowerWatts),
+                    symbol: "bolt.fill",
+                    tint: palette.secondary
+                )
+                contextItem(
+                    title: language.neuralEngineMemoryRequestTitle,
+                    value: percentText(context.neuralEngineMemoryRequestPercent, fractionDigits: 1),
+                    symbol: "memorychip",
+                    tint: palette.secondary
+                )
+                .help(language.neuralEngineMemoryRequestHint)
+                .accessibilityHint(language.neuralEngineMemoryRequestHint)
             }
         }
         .padding(.horizontal, compact ? 9 : 12)
@@ -1006,6 +1043,16 @@ private struct ThermalSystemContext: View {
                 .stroke(palette.secondary.opacity(0.18), lineWidth: 1)
         }
         .accessibilityElement(children: .contain)
+    }
+
+    private func wattageText(_ watts: Double?) -> String {
+        guard let watts else { return language.notAvailable }
+        return watts.formatted(.number.precision(.fractionLength(2)).locale(language.locale)) + " W"
+    }
+
+    private func percentText(_ percent: Double?, fractionDigits: Int) -> String {
+        guard let percent else { return language.notAvailable }
+        return (percent / 100).formatted(.percent.precision(.fractionLength(fractionDigits)).locale(language.locale))
     }
 
     private func fanButton(_ fan: SMCFanSpeedReader.Fan) -> some View {

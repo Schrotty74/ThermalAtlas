@@ -8,7 +8,7 @@ ThermalAtlas hält die Temperaturanzeige lokal und verkauft keine personenbezoge
 
 - Lokale Apple-Silicon-SMC-Temperaturwerte über rein lesende IOKit-Aufrufe.
 - Lokale Laufwerksmetadaten und SMART-Temperaturen über `diskutil info -plist`.
-- Öffentliche macOS-CPU-Tick-Daten, rein lesende SMC-Lüfterdrehzahlen und lokale virtuelle Speicherstatistiken für den angezeigten CPU-Last-, Lüfter- und Speicherkontext sowie aktuelle Stromquelle/Akkustand und Energiesparmodus.
+- Öffentliche macOS-CPU-Tick-Daten, IOAccelerator-Statistiken zur GPU-Geräteauslastung, rein lesende SMC-Lüfterdrehzahlen, lokale virtuelle Speicherstatistiken und rein lesende SoC-Zähler für angezeigte CPU-/GPU-Last, CPU-/GPU-/ANE-Leistung und ANE-Speicheranforderungen sowie aktuelle Stromquelle/Akkustand und Energiesparmodus. Leistungszähler verwenden AppleT6050CLPC; ANE-Speicheranforderungen stammen aus dem getrennten IOReport-Kanal PMP0 / DCS Floor / ANE-DCS-BW. Beide sind auf macOS 27 begrenzt und wurden auf M5 Max geprüft. Der ANE-Speicheranforderungswert gibt den Anteil des Messintervalls in Stufe F2 an, nicht die ANE-Rechenlast oder RAM-Nutzung. Nicht unterstützte oder ungültige Werte erscheinen als nicht verfügbar. Diese Kontextwerte werden nur angezeigt und nicht gespeichert.
 - Beim Öffnen der Systeminformationen liest die App die angezeigten Werte für Mac-Modell, Chip, CPU-/GPU-Kerne, Arbeitsspeicher, Kapazität des internen Speichers, macOS-Version und den thermischen macOS-Zustand über gezielte lokale Systemabfragen. Seriennummern und UUIDs werden nicht abgefragt, angezeigt oder gespeichert.
 
 ## Speicherung

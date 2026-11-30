@@ -48,6 +48,11 @@ struct SystemContext: Sendable, Equatable {
     }
 
     let cpuUsagePercent: Double?
+    let gpuUsagePercent: Double?
+    let cpuPowerWatts: Double?
+    let gpuPowerWatts: Double?
+    let neuralEnginePowerWatts: Double?
+    let neuralEngineMemoryRequestPercent: Double?
     let fanSpeeds: [SMCFanSpeedReader.Fan]
     let memoryUsage: MemoryUsage?
     let powerSource: PowerSource
@@ -55,6 +60,11 @@ struct SystemContext: Sendable, Equatable {
 
     static let unavailable = SystemContext(
         cpuUsagePercent: nil,
+        gpuUsagePercent: nil,
+        cpuPowerWatts: nil,
+        gpuPowerWatts: nil,
+        neuralEnginePowerWatts: nil,
+        neuralEngineMemoryRequestPercent: nil,
         fanSpeeds: [],
         memoryUsage: nil,
         powerSource: .unavailable,
@@ -117,10 +127,17 @@ struct CPUUsageSampler {
 
 struct SystemContextReader {
     private var cpuUsageSampler = CPUUsageSampler()
+    private lazy var socPowerSampler = SoCPowerSampler()
 
     mutating func read() -> SystemContext {
-        SystemContext(
+        let soc = socPowerSampler.sample()
+        return SystemContext(
             cpuUsagePercent: cpuUsageSampler.sample(),
+            gpuUsagePercent: GPUUsageReader.currentUsagePercent(),
+            cpuPowerWatts: soc.cpuWatts,
+            gpuPowerWatts: soc.gpuWatts,
+            neuralEnginePowerWatts: soc.aneWatts,
+            neuralEngineMemoryRequestPercent: soc.memoryRequestPercent,
             fanSpeeds: SMCFanSpeedReader().currentSpeeds(),
             memoryUsage: MemoryUsageReader.currentUsage(),
             powerSource: Self.powerSource(),
@@ -145,7 +162,7 @@ struct SystemContextReader {
     }
 }
 
-/// Owns the stateful CPU sampler away from SwiftUI's main actor. System calls
+/// Owns the stateful samplers away from SwiftUI's main actor. System calls
 /// remain read-only, but a temporarily slow IOKit query must not delay menus or
 /// animation on the main thread.
 actor SystemContextSampler {

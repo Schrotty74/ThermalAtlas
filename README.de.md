@@ -14,7 +14,7 @@
 📘 **[Benutzerhandbuch (PDF)](Documentation/ThermalAtlas-Handbuch-DE.pdf)** – Oberfläche, Buttons, Sensoren, Themes, Installation und Datenschutz ausführlich erklärt.
 
 > [!IMPORTANT]
-> **ThermalAtlas v1.2.0 ist die aktuelle stabile Veröffentlichung.** Der Branch `main` enthält den finalen Quellstand. Die getesteten Funktionen aus Beta 1.2.0-beta.7 sind enthalten; diese bleibt die neueste Beta im [`beta`-Branch](https://github.com/Schrotty74/ThermalAtlas/tree/beta).
+> **ThermalAtlas v1.3.0 ist die aktuelle stabile Veröffentlichung.** Der Branch `main` enthält den finalen Quellstand. Beta 1.2.0-beta.7 bleibt die neueste Beta im [`beta`-Branch](https://github.com/Schrotty74/ThermalAtlas/tree/beta).
 
 ## Überblick
 
@@ -28,7 +28,7 @@ Weder Administrator- noch Root-Rechte sind nötig. ThermalAtlas verfolgt einen r
 
 - Zeigt verfügbare Temperaturen von CPU, GPU, interner SSD und physischen externen SSDs; fehlende Messwerte sind klar gekennzeichnet.
 - Zeigt SMART-Status und verbleibende SSD-Gesundheit, wenn macOS diese Werte bereitstellt.
-- Zeigt CPU-Last, Lüfterdrehzahlen, RAM-Nutzung, Stromquelle/Akku und Energiesparmodus im separaten Systemkontext.
+- Zeigt CPU-/GPU-Last, CPU-/GPU-/Neural-Engine-Leistung, ANE-Speicheranforderungen, Lüfterdrehzahlen, RAM-Nutzung, Stromquelle/Akku und Energiesparmodus im separaten Systemkontext. Die GPU-Last stammt aus der IOAccelerator-Geräteauslastung. Leistungs- und ANE-Speicheranforderungswerte sind auf macOS 27 mit getesteter M5-Max-Hardware verfügbar; andernfalls erscheinen sie als nicht verfügbar.
 - Bietet lokale Temperatur- und Lüfterverläufe für 1, 3, 6, 12 oder 24 Stunden mit Min/Max/Ø und Punktwahl.
 - Bietet optionale Temperaturwarnungen mit getrennten Schwellen für CPU, GPU, interne SSD und externe SSDs.
 - Bietet Standard, Kompakt und eine verschiebbare Mini-Anzeige sowie wählbare Sensorgruppen und Menüleistenmodi.
@@ -38,6 +38,8 @@ Weder Administrator- noch Root-Rechte sind nötig. ThermalAtlas verfolgt einen r
 - Kopiert auf Wunsch aktuelle Messwerte oder einen Diagnosebericht und exportiert Temperaturverlauf plus aktuellen Snapshot als CSV.
 
 Die vollständige [Funktionsübersicht](FEATURES.de.md) erklärt Sensor-Details, Tastatur- und VoiceOver-Bedienung, Fensteroptionen, Datenschutz und alle weiteren Funktionen.
+
+Optionale Skripte für kontrollierte CPU-, GPU-, ANE- und kombinierte Last liegen in [LoadTests](LoadTests/README.de.md). Dort gibt es auch einen rechenintensiven Kombitest.
 
 ## Screenshots und Themes
 
@@ -94,7 +96,7 @@ Veröffentlichte Builds werden lokal ad-hoc signiert. Ein Build veröffentlicht 
 
 ## Datenschutz, Datenverarbeitung und Sicherheit
 
-ThermalAtlas liest lokale Apple-Silicon-SMC-Temperaturen, lokale Laufwerksmetadaten, SMART-Temperaturen, CPU-Last, Lüfterdrehzahlen, belegten Arbeitsspeicher, Stromquelle/Akku und Energiesparmodus nur dann, wenn macOS sie bereitstellt. Die Systeminformationen lesen die angezeigten Werte und den thermischen Zustand gezielt lokal ab; Seriennummern und UUIDs werden nicht abgefragt. Lokal gespeichert werden Anzeigeneinstellungen einschließlich Mini-Anzeige und „Immer im Vordergrund“, Warnschwellen und lokale Temperatur-Minutenmittelwerte für höchstens 24 Stunden in `UserDefaults`; CPU-Last, RAM, Energiezustand und Systeminformationen werden nur angezeigt. Lüfter-Minutenmittelwerte werden ebenfalls lokal für höchstens 24 Stunden gespeichert. Die App enthält keine Telemetrie, Analyse-Dienste, Konten, Cloud-Synchronisation, Werbe-SDKs oder Drittanbieter-Abhängigkeiten.
+ThermalAtlas liest lokale Apple-Silicon-SMC-Temperaturen, lokale Laufwerksmetadaten, SMART-Temperaturen, CPU-/GPU-Last, CPU-/GPU-/ANE-Leistung, ANE-Speicheranforderungen, Lüfterdrehzahlen, belegten Arbeitsspeicher, Stromquelle/Akku und Energiesparmodus, sofern macOS die Werte bereitstellt. Die Systeminformationen lesen die angezeigten Werte und den thermischen Zustand gezielt lokal ab; Seriennummern und UUIDs werden nicht abgefragt. Lokal gespeichert werden Anzeigeneinstellungen einschließlich Mini-Anzeige und „Immer im Vordergrund“, Warnschwellen und lokale Temperatur-Minutenmittelwerte für höchstens 24 Stunden in `UserDefaults`; CPU-/GPU-Last, Leistung, ANE-Speicheranforderungen, RAM, Energiezustand und Systeminformationen werden nur angezeigt. Lüfter-Minutenmittelwerte werden ebenfalls lokal für höchstens 24 Stunden gespeichert. Die App enthält keine Telemetrie, Analyse-Dienste, Konten, Cloud-Synchronisation, Werbe-SDKs oder Drittanbieter-Abhängigkeiten.
 
 Die optionale Funktion App-Updates prüft GitHub auf neuere Final- und Beta-Versionen. Jetzt prüfen startet sofort; automatische Prüfungen sind zunächst aus und können täglich, wöchentlich oder monatlich erfolgen. Dabei werden keine Sensor-, Laufwerks-, Geräte- oder installierten Versionsdaten gesendet. GitHub erhält die IP-Adresse der Verbindung. Gespeicherte Cookies oder Zugangsdaten werden nicht verwendet; Updates werden nicht automatisch heruntergeladen oder installiert. Updateintervalle, Prüfzeitpunkte und bereits gemeldete Release-Tags werden lokal gespeichert.
 
@@ -108,7 +110,7 @@ Die CPU- und GPU-Erkennung ist auf M4 Max, M5 und M5 Pro auf echter Hardware bes
 
 ## Projektstatus
 
-ThermalAtlas v1.2.0 ist die aktuelle stabile Veröffentlichung. Künftige stabile Versionen und Vorabversionen werden über die [GitHub Releases](https://github.com/Schrotty74/ThermalAtlas/releases) veröffentlicht.
+ThermalAtlas v1.3.0 ist die aktuelle stabile Veröffentlichung. Künftige stabile Versionen und Vorabversionen werden über die [GitHub Releases](https://github.com/Schrotty74/ThermalAtlas/releases) veröffentlicht.
 
 ## Community
 
@@ -122,6 +124,7 @@ ThermalAtlas steht unter der [GNU General Public License v3.0](LICENSE).
 
 - [Benutzerhandbuch (PDF)](Documentation/ThermalAtlas-Handbuch-DE.pdf)
 - [Funktionsübersicht](FEATURES.de.md)
+- [Lasttest-Skripte](LoadTests/README.de.md)
 - [Releases und Downloads](https://github.com/Schrotty74/ThermalAtlas/releases)
 - [Changelog (English)](CHANGELOG.md)
 - [Datenschutzbericht](PRIVACY.de.md)

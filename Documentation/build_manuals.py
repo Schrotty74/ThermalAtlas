@@ -74,7 +74,7 @@ def base(c, number, section, title, subtitle, page):
     c.drawString(42, H - 120, subtitle)
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 8)
-    c.drawString(42, 25, "ThermalAtlas 1.2.0 · Final · local, read-only temperature monitoring")
+    c.drawString(42, 25, "ThermalAtlas 1.3.0 · Final · local, read-only temperature monitoring")
     c.drawRightString(W - 42, 25, str(page))
 
 
@@ -326,13 +326,36 @@ def build(language, output):
           "Temperaturkarten sind native Buttons; VoiceOver liest Temperatur und Verlaufsstatus vor. Return, Leertaste und VoiceOver-Aktivieren öffnen in der Mini-Anzeige die Größensteuerung." if de else "Temperature cards are native buttons; VoiceOver announces their reading and history state. Return, Space and VoiceOver's press action open Mini Display's size controls.")
     panel(c, 303, 405, 235, 120, VIOLET,
           "Systemkontext" if de else "System Context",
-          "Der Info-Button erklärt Auslastung, Lüfter, RAM und Energie; Temperaturen stehen in den Karten darüber. Die Felder passen sich Standard und Kompakt an." if de else "Info explains CPU load, fans, memory and power; temperatures are in the cards above. Tiles reflow in Standard and Compact.")
+          "Der Info-Button erklärt die Werte im Systemkontext. Temperaturen stehen in den Karten darüber. Die Felder passen sich Standard und Kompakt an." if de else "The info button explains the readings in System Context. Temperatures appear in the cards above. Tiles reflow in Standard and Compact.")
     panel(c, 55, 255, W - 110, 115, ORANGE,
           "CSV-Speicherfehler" if de else "CSV save errors",
           "Kann ThermalAtlas die CSV nicht schreiben, zeigt der Fehlerdialog auch die macOS-Fehlerbeschreibung. Erneut versuchen öffnet den Speicherdialog erneut; Schließen beendet den Exportversuch." if de else "If ThermalAtlas cannot write the CSV, the alert includes the macOS error description. Try Again reopens the save dialog; Close ends the export attempt.")
     panel(c, 55, 105, W - 110, 115, CYAN,
           "Warnfrist, Bewegung & Einstellungen" if de else "Alerts, motion & Settings",
           "Die 60-Sekunden-Frist beginnt nach einer Sensorunterbrechung oder einem Schwellenwechsel neu. Bewegung reduzieren schaltet Animationen beim Einblenden von Karten, Öffnen des Verlaufs und Anpassen der Fensterhöhe aus. Die macOS-Einstellungen bieten „ThermalAtlas öffnen“ für das Hauptfenster." if de else "The 60-second timer restarts after a sensor disappears and returns or its threshold changes. Reduce Motion disables animations as cards appear, history opens and the window resizes. macOS Settings offers Open ThermalAtlas for the main window.")
+    c.showPage()
+
+    # 16 Power readings and optional load tests
+    base(c, 15, "Messwerte" if de else "Readings", "Auslastung und Leistung" if de else "Load and power",
+         "Neue Anzeigen im Systemkontext ab 1.3.0." if de else "New System Context readings in 1.3.0.", 16)
+    panel(c, 55, 563, W - 110, 104, CYAN,
+          "GPU-Last" if de else "GPU Load",
+          "Die GPU-Last ist die vom Treiber gemeldete Geräteauslastung. Ein zweiter GPU-Monitor kann den nächsten Messwert beeinflussen. Für einen Vergleich öffne die Programme nacheinander." if de else
+          "GPU Load is the utilization reported by the graphics driver. Another GPU monitor can affect the next reading. For comparison, run the monitors one at a time.")
+    panel(c, 55, 416, W - 110, 120, GREEN,
+          "Leistung in Watt" if de else "Power in watts",
+          "CPU, GPU und Apple Neural Engine erhalten getrennte Wattwerte, wenn die App ihre Energiezähler lesen kann. Diese Zuordnung wurde auf dem M5 Max unter macOS 27 geprüft. Fehlt ein Messwert, zeigt die App „Nicht verfügbar“." if de else
+          "CPU, GPU and Apple Neural Engine have separate watt readings when their energy counters are available. This mapping was tested on the M5 Max with macOS 27. Missing readings appear as Not available.")
+    panel(c, 55, 283, W - 110, 107, VIOLET,
+          "ANE-Speicher" if de else "ANE Memory",
+          "Der Prozentwert zeigt den Zeitanteil in der Speicheranforderungsstufe F2. Er beschreibt weder die RAM-Belegung noch die Rechenauslastung der Neural Engine." if de else
+          "This percentage is the share of time in memory request state F2. It does not measure RAM usage or the Neural Engine's compute utilization.")
+    panel(c, 55, 111, W - 110, 146, ORANGE,
+          "Lasttests" if de else "Load tests",
+          "Die optionalen Skripte belasten CPU, GPU und ANE einzeln oder gemeinsam. Wähle im Terminal eine Dauer von einer Sekunde bis zu zehn Minuten und beobachte Leistung und Temperatur in ThermalAtlas. Mit Ctrl+C kannst du den Test beenden. Die Anleitung steht auf GitHub im Ordner LoadTests." if de else
+          "The optional scripts exercise the CPU, GPU and ANE separately or together. Choose a duration from one second to ten minutes in Terminal and watch power and temperatures in ThermalAtlas. Press Ctrl+C to stop. See the LoadTests folder on GitHub for instructions.")
+    c.linkURL("https://github.com/Schrotty74/ThermalAtlas/tree/v1.3.0/LoadTests",
+              (55, 111, W - 55, 257), relative=0)
     c.save()
 
 

@@ -2,7 +2,7 @@
 
 [English](FEATURES.md)
 
-Diese Seite beschreibt die Funktionen der finalen Veröffentlichung ThermalAtlas 1.2.0. Installation und tägliche Nutzung erklärt das [Benutzerhandbuch](MANUAL.de.md).
+Diese Seite beschreibt die Funktionen der finalen Veröffentlichung ThermalAtlas 1.3.0. Installation und tägliche Nutzung erklärt das [Benutzerhandbuch](MANUAL.de.md).
 
 ## Temperaturüberwachung
 
@@ -25,7 +25,7 @@ Diese Seite beschreibt die Funktionen der finalen Veröffentlichung ThermalAtlas
 
 ## Systemkontext
 
-- Zeigt getrennt CPU-Gesamtlast, die Drehzahl jedes lesbaren Lüfters, belegten Arbeitsspeicher im Verhältnis zum installierten RAM mit dem Status Normal, Erhöht oder Hoch, Stromquelle/Akku und Energiesparmodus.
+- Zeigt getrennt CPU- und GPU-Last, CPU-/GPU-/Neural-Engine-Leistung, den Anteil der ANE-Speicheranforderungen, die Drehzahl jedes lesbaren Lüfters, belegten Arbeitsspeicher im Verhältnis zum installierten RAM mit dem Status Normal, Erhöht oder Hoch, Stromquelle/Akku und Energiesparmodus. Die GPU-Last verwendet die IOAccelerator-Geräteauslastung. Die Leistungswerte verwenden unter macOS 27 AppleT6050CLPC-Zähler; ANE-Speicheranforderungen stammen aus dem getrennten IOReport-Kanal PMP0 / DCS Floor / ANE-DCS-BW. Beide Werte wurden auf M5 Max geprüft. Auf nicht unterstützten Systemen erscheinen sie als nicht verfügbar. Der ANE-Speicheranforderungswert gibt den Anteil des Messintervalls in Stufe F2 an; er zeigt weder ANE-Rechenlast noch RAM-Nutzung.
 - Aktualisiert CPU-Last, Lüfterdrehzahlen und belegten Speicher alle 0,5 Sekunden, unabhängig vom gewählten Temperaturintervall.
 - Behandelt diese Werte als rein lesenden Kontext, niemals als Temperaturmessungen oder Systemsteuerung.
 

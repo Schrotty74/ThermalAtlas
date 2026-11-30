@@ -2,7 +2,7 @@
 
 **[Deutsch](FEATURES.de.md)**
 
-This page lists the features in the final release, ThermalAtlas 1.2.0. For installation and everyday use, see the [user manual](MANUAL.md).
+This page lists the features in the final release, ThermalAtlas 1.3.0. For installation and everyday use, see the [user manual](MANUAL.md).
 
 ## Temperature monitoring
 
@@ -25,7 +25,7 @@ This page lists the features in the final release, ThermalAtlas 1.2.0. For insta
 
 ## System Context
 
-- Separately shows total CPU load, the RPM of each readable fan, used memory relative to installed RAM with a Normal, Elevated, or High status, power source/battery, and Low Power Mode.
+- Separately shows total CPU and GPU load, CPU/GPU/Neural Engine power, the ANE memory-request share, RPM for each readable fan, used memory relative to installed RAM with a Normal, Elevated, or High status, power source/battery, and Low Power Mode. GPU load uses IOAccelerator device utilization. On macOS 27, power readings use AppleT6050CLPC counters and ANE memory-request activity comes from a separate PMP0 / DCS Floor / ANE-DCS-BW IOReport channel; both were tested on M5 Max. Unsupported systems show unavailable values. The ANE memory-request percentage is the share of the interval in state F2, not ANE compute utilization or RAM usage.
 - Updates CPU load, fan speeds and used memory every 0.5 seconds, independently from the selected temperature interval.
 - Treats these values as read-only context, never as temperature measurements or system controls.
 

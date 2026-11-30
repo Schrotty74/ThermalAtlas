@@ -8,7 +8,7 @@ ThermalAtlas keeps temperature monitoring local and does not sell personal data.
 
 - Local Apple-silicon SMC temperature values through read-only IOKit calls.
 - Local drive metadata and SMART temperature data through `diskutil info -plist`.
-- Public macOS CPU-tick data, read-only SMC fan-speed values, and local virtual-memory statistics for the displayed CPU-load, fan-speed and memory context, plus the current power source/battery level and Low Power Mode state.
+- Public macOS CPU-tick data, IOAccelerator GPU device-utilization statistics, read-only SMC fan-speed values, local virtual-memory statistics, and read-only SoC counters for displayed CPU/GPU load, CPU/GPU/ANE power and ANE memory-request activity, plus the current power source/battery level and Low Power Mode state. Power counters use AppleT6050CLPC; ANE memory-request activity uses a separate PMP0 / DCS Floor / ANE-DCS-BW IOReport channel. Both are gated to macOS 27 and were tested on M5 Max. The ANE memory-request value is the share of the interval in state F2, not ANE compute utilization or RAM usage. Unsupported or invalid readings are unavailable. These context readings are displayed only and are not stored.
 - When you open System Information, the app reads the displayed Mac model, chip, CPU/GPU core counts, memory, internal-storage capacity, macOS version, and macOS Thermal State through targeted local system queries. It does not query, display, or retain serial numbers or UUIDs.
 
 ## Storage
