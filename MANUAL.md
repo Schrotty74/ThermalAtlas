@@ -1,6 +1,6 @@
 # ThermalAtlas - User Manual
 
-Version: 1.2.0 (Final)
+Version: 1.3.0 (Final)
 
 <p align="center">
   <img src="Resources/IconSource/ThermalAtlas-LiquidGlass.png" width="150" alt="ThermalAtlas app icon">
@@ -82,11 +82,13 @@ The colors are a quick visual guide only. ThermalAtlas does not change anything 
 The bottom of the window shows the time of the latest accepted sensor snapshot.
 
 **System context**
-Below the temperature cards, ThermalAtlas shows CPU load, the actual speed of each readable fan in revolutions per minute (RPM), used memory in relation to installed RAM, power source or battery, and Low Power Mode. On a Mac with two readable fans, the speeds appear separately as Fan 1 and Fan 2. If a fan speed cannot be read, the app does not invent an RPM value. GPU load percentages are no longer displayed; the GPU temperature card remains available.
+Below the temperature cards, ThermalAtlas shows CPU and GPU load, CPU/GPU/ANE power in watts when available, ANE memory-request activity, the actual speed of each readable fan in revolutions per minute (RPM), used memory in relation to installed RAM, power source or battery, and Low Power Mode. GPU load comes from IOAccelerator Device Utilization %. It is a driver-reported utilization value and can differ when another GPU monitor is running. On a Mac with two readable fans, the speeds appear separately as Fan 1 and Fan 2. Missing readings appear as Not available.
 
 System Context is separate from the temperature sensors. It refreshes about every 0.5 seconds, independently of the selectable temperature refresh interval. CPU load needs two successive snapshots before it appears. Fan minute averages are stored locally for at most 24 hours; the other context values are displayed only. ThermalAtlas does not change fan or power settings.
 
-The context tiles reflow to keep their readings visible in Standard and Compact sizes. Use the info button beside **System Context** for a short explanation of CPU load, fan speed, memory and power status. These are operating details; temperature readings remain in the cards above. If the macOS Settings window shows the notice that readings and settings are in the main window, choose **Open ThermalAtlas**.
+The context tiles reflow to keep their readings visible in Standard and Compact sizes. Use the info button beside **System Context** for a short explanation of load, power, fan speed, memory and power status. These are operating details; temperature readings remain in the cards above. If the macOS Settings window shows the notice that readings and settings are in the main window, choose **Open ThermalAtlas**.
+
+CPU, GPU and ANE power readings use AppleT6050CLPC counters on macOS 27. ANE memory-request activity comes from the separate PMP0 / DCS Floor / ANE-DCS-BW IOReport channel. Both readings were tested on M5 Max. They require no administrator access or helper process. The ANE memory value is the share of the sampling interval spent in memory-request state F2; it does not measure ANE compute use or RAM usage. Other systems or invalid samples show **Not available**.
 
 Memory status follows the used share of installed RAM: **Normal** below 70%, **Elevated** from 70% to below 85%, and **High** from 85%. This is a memory-usage indicator, not macOS memory pressure.
 
@@ -399,7 +401,7 @@ ThermalAtlas is privacy-friendly and local by design:
 - no network feature required for temperature monitoring
 - no third-party dependencies
 
-The selected theme, scan-refresh interval, visible temperature groups, menu bar display mode, window size, Mini Display choice, always-on-top choice, display language and warning thresholds are stored locally. Update-check intervals, check timestamps and already reported release tags are also stored locally. Optional update checks contact GitHub without sending sensor or device data; GitHub receives normal connection information, including your IP address. ThermalAtlas also keeps no more than 24 hours of local, minute-averaged temperature history. Fan minute averages are stored separately from temperature history for at most 24 hours. CPU load, memory usage, power source or battery, and Low Power Mode are displayed only and are not stored. No accounts, telemetry, analytics services or cloud synchronization are involved. See the [privacy report](PRIVACY.md) and [security review](SECURITY.md) for more detail.
+The selected theme, scan-refresh interval, visible temperature groups, menu bar display mode, window size, Mini Display choice, always-on-top choice, display language and warning thresholds are stored locally. Update-check intervals, check timestamps and already reported release tags are also stored locally. Optional update checks contact GitHub without sending sensor or device data; GitHub receives normal connection information, including your IP address. ThermalAtlas also keeps no more than 24 hours of local, minute-averaged temperature history. Fan minute averages are stored separately from temperature history for at most 24 hours. CPU/GPU load, CPU/GPU/ANE power, ANE memory-request activity, memory usage, power source or battery, and Low Power Mode are displayed only and are not stored. No accounts, telemetry, analytics services or cloud synchronization are involved. See the [privacy report](PRIVACY.md) and [security review](SECURITY.md) for more detail.
 
 ---
 
@@ -415,7 +417,7 @@ ThermalAtlas is architecturally compact: a menu bar app, one sensor snapshot at 
 - Apple silicon
 - For local builds: Xcode Command Line Tools including Swift and `actool`
 
-ThermalAtlas v1.2.0 is the current stable release. Future stable releases and prereleases are published through [GitHub Releases](https://github.com/Schrotty74/ThermalAtlas/releases).
+ThermalAtlas v1.3.0 is the current stable release. Future stable releases and prereleases are published through [GitHub Releases](https://github.com/Schrotty74/ThermalAtlas/releases).
 
 ---
 
@@ -423,6 +425,7 @@ ThermalAtlas v1.2.0 is the current stable release. Future stable releases and pr
 
 - [ThermalAtlas home page](README.md)
 - [Releases and downloads](https://github.com/Schrotty74/ThermalAtlas/releases)
+- [Load test scripts (v1.3.0)](https://github.com/Schrotty74/ThermalAtlas/tree/v1.3.0/LoadTests)
 - [Privacy report](PRIVACY.md)
 - [Security review](SECURITY.md)
 - [Source code](https://github.com/Schrotty74/ThermalAtlas)

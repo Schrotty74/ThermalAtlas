@@ -1,6 +1,6 @@
 # ThermalAtlas - Benutzerhandbuch
 
-Version: 1.2.0 (Final)
+Version: 1.3.0 (Final)
 
 <p align="center">
   <img src="Resources/IconSource/ThermalAtlas-LiquidGlass.png" width="150" alt="ThermalAtlas App-Icon">
@@ -82,11 +82,13 @@ Die Farben dienen nur als schnelle Orientierung. ThermalAtlas verändert aufgrun
 Unten im Fenster steht die Uhrzeit des zuletzt übernommenen Sensor-Snapshots.
 
 **Systemkontext**
-Unter den Temperaturkarten zeigt ThermalAtlas die CPU-Last, die tatsächliche Drehzahl jedes lesbaren Lüfters in Umdrehungen pro Minute (RPM), den belegten Arbeitsspeicher im Verhältnis zum eingebauten RAM, Stromquelle oder Akku und Energiesparmodus. Sind zwei Lüfter lesbar, erscheinen sie getrennt als Lüfter 1 und Lüfter 2. Fehlt ein Drehzahlwert, erfindet die App keinen RPM-Wert. GPU-Last-Prozentwerte werden nicht mehr angezeigt; die GPU-Temperaturkarte bleibt erhalten.
+Unter den Temperaturkarten zeigt ThermalAtlas CPU- und GPU-Last, CPU-/GPU-/ANE-Leistung in Watt, sofern verfügbar, ANE-Speicheranforderungen, die tatsächliche Drehzahl jedes lesbaren Lüfters in Umdrehungen pro Minute (RPM), den belegten Arbeitsspeicher im Verhältnis zum eingebauten RAM, Stromquelle oder Akku und Energiesparmodus. Die GPU-Last stammt aus der IOAccelerator-Geräteauslastung in Prozent. Dieser vom Treiber gelieferte Wert kann von der Anzeige anderer GPU-Monitorprogramme abweichen. Sind zwei Lüfter lesbar, erscheinen sie getrennt als Lüfter 1 und Lüfter 2. Fehlende Messwerte erscheinen als „Nicht verfügbar“.
 
 Der Systemkontext ist von den Temperatursensoren getrennt. Er aktualisiert sich ungefähr alle 0,5 Sekunden, unabhängig vom wählbaren Temperaturintervall. Die CPU-Last erscheint erst nach zwei aufeinanderfolgenden Abfragen. Lüfter-Minutenmittelwerte werden lokal für höchstens 24 Stunden gespeichert; die übrigen Kontextwerte werden nur angezeigt. ThermalAtlas verändert weder Lüfter- noch Energieeinstellungen.
 
 Die Kontextfelder ordnen sich in Standard- und Kompaktansicht so an, dass alle Werte sichtbar bleiben. Der Info-Button neben **Systemkontext** erklärt CPU-Auslastung, Lüfterdrehzahlen, Arbeitsspeicher und Energiezustand. Das sind Betriebsinformationen; die Temperaturen stehen in den Karten darüber. Zeigt das macOS-Fenster „Einstellungen“ den Hinweis, dass Messwerte und Einstellungen im Hauptfenster liegen, öffne es mit **ThermalAtlas öffnen**.
+
+CPU-, GPU- und ANE-Leistungswerte verwenden unter macOS 27 Zähler von AppleT6050CLPC. Die ANE-Speicheranforderungen stammen aus dem getrennten IOReport-Kanal PMP0 / DCS Floor / ANE-DCS-BW. Beide Werte wurden auf M5 Max geprüft. Sie erfordern weder Administratorrechte noch einen Hilfsprozess. Der ANE-Speicherwert gibt den Anteil des Messintervalls in der Speicheranforderungsstufe F2 an; er misst weder die ANE-Rechenlast noch die RAM-Nutzung. Auf anderen Systemen oder bei ungültigen Messintervallen erscheint „Nicht verfügbar“.
 
 Der RAM-Status richtet sich nach dem belegten Anteil des eingebauten Arbeitsspeichers: **Normal** unter 70 %, **Erhöht** ab 70 % bis unter 85 % und **Hoch** ab 85 %. Er beschreibt die Speicherbelegung und ist keine Anzeige des macOS-Speicherdrucks.
 
@@ -420,7 +422,7 @@ ThermalAtlas ist datenschutzfreundlich und lokal ausgerichtet:
 - keine Netzwerkfunktion für die Temperaturanzeige
 - keine Drittanbieter-Abhängigkeiten
 
-Lokal gespeichert werden das gewählte Theme, das Scan-Refresh-Intervall, die sichtbaren Temperaturgruppen, der Menüleistenmodus, die Fenstergröße, die Auswahl für Mini Display, die Auswahl für „Immer im Vordergrund“, die Sprachwahl und die Warnschwellen. Updateintervalle, Prüfzeitpunkte und bereits gemeldete Release-Tags werden ebenfalls lokal gespeichert. Optionale Updateprüfungen kontaktieren GitHub ohne Sensor- oder Gerätedaten; GitHub erhält die üblichen Verbindungsinformationen einschließlich deiner IP-Adresse. Zusätzlich bewahrt ThermalAtlas höchstens 24 Stunden lokale, minutenweise gemittelte Temperaturverläufe auf. Lüfter-Minutenmittelwerte werden getrennt vom Temperaturverlauf lokal für höchstens 24 Stunden gespeichert. CPU-Last, RAM-Belegung, Stromquelle oder Akku und Energiesparmodus werden nur angezeigt und nicht gespeichert. Es gibt keine Konten, Telemetrie, Analyse-Dienste oder Cloud-Synchronisierung. Weitere Details stehen im [Datenschutzbericht](PRIVACY.de.md) und in der [Sicherheitsprüfung](SECURITY.md).
+Lokal gespeichert werden das gewählte Theme, das Scan-Refresh-Intervall, die sichtbaren Temperaturgruppen, der Menüleistenmodus, die Fenstergröße, die Auswahl für Mini Display, die Auswahl für „Immer im Vordergrund“, die Sprachwahl und die Warnschwellen. Updateintervalle, Prüfzeitpunkte und bereits gemeldete Release-Tags werden ebenfalls lokal gespeichert. Optionale Updateprüfungen kontaktieren GitHub ohne Sensor- oder Gerätedaten; GitHub erhält die üblichen Verbindungsinformationen einschließlich deiner IP-Adresse. Zusätzlich bewahrt ThermalAtlas höchstens 24 Stunden lokale, minutenweise gemittelte Temperaturverläufe auf. Lüfter-Minutenmittelwerte werden getrennt vom Temperaturverlauf lokal für höchstens 24 Stunden gespeichert. CPU-/GPU-Last, CPU-/GPU-/ANE-Leistung, ANE-Speicheranforderungen, RAM-Belegung, Stromquelle oder Akku und Energiesparmodus werden nur angezeigt und nicht gespeichert. Es gibt keine Konten, Telemetrie, Analyse-Dienste oder Cloud-Synchronisierung. Weitere Details stehen im [Datenschutzbericht](PRIVACY.de.md) und in der [Sicherheitsprüfung](SECURITY.md).
 
 ---
 
@@ -436,7 +438,7 @@ ThermalAtlas ist architektonisch kompakt aufgebaut: eine Menüleisten-App, ein S
 - Apple Silicon
 - Für eigene Builds: Xcode Command Line Tools mit Swift und `actool`
 
-ThermalAtlas v1.2.0 ist die aktuelle stabile Veröffentlichung. Künftige stabile Versionen und Vorabversionen werden über [GitHub Releases](https://github.com/Schrotty74/ThermalAtlas/releases) veröffentlicht.
+ThermalAtlas v1.3.0 ist die aktuelle stabile Veröffentlichung. Künftige stabile Versionen und Vorabversionen werden über [GitHub Releases](https://github.com/Schrotty74/ThermalAtlas/releases) veröffentlicht.
 
 ---
 
@@ -444,6 +446,7 @@ ThermalAtlas v1.2.0 ist die aktuelle stabile Veröffentlichung. Künftige stabil
 
 - [ThermalAtlas Startseite](README.de.md)
 - [Releases und Downloads](https://github.com/Schrotty74/ThermalAtlas/releases)
+- [Lasttest-Skripte (v1.3.0)](https://github.com/Schrotty74/ThermalAtlas/tree/v1.3.0/LoadTests)
 - [Datenschutzbericht](PRIVACY.de.md)
 - [Sicherheitsprüfung](SECURITY.md)
 - [Quellcode](https://github.com/Schrotty74/ThermalAtlas)
