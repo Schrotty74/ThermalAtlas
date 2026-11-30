@@ -9,8 +9,8 @@
 
 ## Aktueller Final-Stand
 
-- Final 1.3.0 verwendet Version 1.3.0, Build 1 und die Final-Bundle-Kennung. Neu sind GPU-Last, Wattwerte für CPU, GPU und Neural Engine sowie der Anteil der ANE-Speicheranforderungsstufe F2. Die Lasttests liegen im Ordner `LoadTests/`.
-- Der Release wird in einem getrennten Checkout von `main` vorbereitet. Der lokale Dev-Stand bleibt im eigenen Checkout.
+- Final 1.3.0 ist seit dem 30. November 2026 veröffentlicht. Das Paket verwendet Version 1.3.0, Build 1 und die Final-Bundle-Kennung. Neu sind GPU-Last, Wattwerte für CPU, GPU und Neural Engine sowie der Anteil der ANE-Speicheranforderungsstufe F2. Die Lasttests liegen im Ordner `LoadTests/`.
+- Der Release wurde in einem getrennten Checkout von `main` vorbereitet. Der lokale Dev-Stand bleibt im eigenen Checkout.
 - Gezielte lokale Systemabfragen ersetzen den früheren breiten `system_profiler`-Aufruf. Lüfterwerte und Lüfterverläufe sind weiterhin enthalten.
 - Die unten benannten Beta-Veröffentlichungen dokumentieren die Herkunft dieser Funktionen; die aktuellen offenen Bedienprüfungen stehen in `NEXT_STEPS.md`.
 
@@ -244,3 +244,10 @@ ThermalAtlas ist eine native macOS-Menüleisten-App für Apple-Silicon-Macs. Sie
 - Dieser getrennte Final-Checkout steht auf `main` bei `9ace336` und entspricht dem geprüften Remote-Stand. Final 1.2.0 ist veröffentlicht, Tag `v1.2.0`, Release-Commit `c6ae86e`.
 - Beide README-Dateien zeigen die zehn wichtigsten Funktionen; weitere Funktionen stehen in den zweisprachigen Feature-Übersichten. Beide Handbuch-PDFs haben fünfzehn Seiten. Der öffentliche Final-Status in Profil und Portfolio steht noch auf 1.1.0; dieser Abgleich bleibt in `NEXT_STEPS.md` offen.
 - Für die Chat-Vorbereitung wurde ausschließlich diese Kontextdatei lokal ergänzt. Die geprüften Release-Artefakte bleiben unverändert; Tests und Builds wurden nicht erneut ausgeführt.
+
+## Veröffentlichung von Final 1.3.0
+
+- Am 30. November 2026 über `Scripts/build-release-package.sh final 1.3.0 --publish` veröffentlicht. Der Tag `v1.3.0` verweist auf den Release-Commit `fa5508f`. Die fünf Lastskripte liegen mit ihren Hilfsdateien und Anleitungen unter `LoadTests/`. Beide README-Startseiten verlinken den Ordner.
+- Alle 61 Tests einschließlich der Live-Abfrage für App-Updates bestanden. Signatur, ZIP, Applications-Verknüpfung im DMG und die vier SHA-256-Digests der hochgeladenen Dateien wurden abgeglichen. Beide Handbücher haben 16 Seiten. Die geänderten Seiten wurden gerendert und visuell geprüft. Die vorhandenen Bilder blieben identisch.
+- Der Kombi-Rechenlasttest wurde aus dem Release-Ordner ausgeführt. Die neuen Anzeigen im Final-Fenster sind für beide Sprachen und Fenstergrößen noch visuell zu prüfen.
+- Die Handbücher und ihr PDF-Generator wurden als reiner Dokumentations-Commit `0e87bd1` nach `beta` übernommen. Die Beta-App und ihr Release-Tag bleiben auf 1.2.0-beta.7.
