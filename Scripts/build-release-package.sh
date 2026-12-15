@@ -122,6 +122,7 @@ release_dir="dist/releases/$channel/$version"
 app_bundle="$release_dir/$app_bundle_name"
 zip_file="$release_dir/$artifact_name.zip"
 dmg_file="$release_dir/$artifact_name.dmg"
+checksum_file="$release_dir/SHA256SUMS.txt"
 dmg_staging="$release_dir/DMG"
 
 rm -rf "$release_dir"
@@ -147,14 +148,13 @@ ln -s /Applications "$dmg_staging/Applications"
 hdiutil create -volname "$app_name $version" -srcfolder "$dmg_staging" -ov -format UDZO "$dmg_file" > /dev/null
 (
   cd "$release_dir"
-  shasum -a 256 "$(basename "$zip_file")" > "$(basename "$zip_file").sha256"
-  shasum -a 256 "$(basename "$dmg_file")" > "$(basename "$dmg_file").sha256"
+  shasum -a 256 "$(basename "$dmg_file")" "$(basename "$zip_file")" > "$(basename "$checksum_file")"
 )
 
-printf '%s\n' "$zip_file" "$dmg_file" "$zip_file.sha256" "$dmg_file.sha256"
+printf '%s\n' "$zip_file" "$dmg_file" "$checksum_file"
 
 if [[ "$mode" == '--publish' ]]; then
-  (cd "$release_dir" && shasum -a 256 -c "$(basename "$zip_file").sha256" "$(basename "$dmg_file").sha256")
+  (cd "$release_dir" && shasum -a 256 -c "$(basename "$checksum_file")")
   tag="v$version"
   if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
     if [[ "$(git rev-list -n 1 "$tag")" != "$(git rev-parse HEAD)" ]]; then
@@ -169,9 +169,9 @@ if [[ "$mode" == '--publish' ]]; then
   release_options=(--title "ThermalAtlas ${channel^} $version" --notes "$release_notes" --target "$expected_branch")
   [[ "$channel" == 'beta' ]] && release_options+=(--prerelease)
   if ! gh release view "$tag" --json url >/dev/null 2>&1; then
-    gh release create "$tag" "$dmg_file" "$dmg_file.sha256" "$zip_file" "$zip_file.sha256" "${release_options[@]}"
+    gh release create "$tag" "$dmg_file" "$zip_file" "$checksum_file" "${release_options[@]}"
   fi
-  expected_assets="$(printf '%s\n' "$(basename "$dmg_file")" "$(basename "$dmg_file").sha256" "$(basename "$zip_file")" "$(basename "$zip_file").sha256" | sort)"
+  expected_assets="$(printf '%s\n' "$(basename "$dmg_file")" "$(basename "$zip_file")" "$(basename "$checksum_file")" | sort)"
   actual_assets="$(gh release view "$tag" --json assets --jq '.assets[].name' | sort)"
   if [[ "$actual_assets" != "$expected_assets" ]]; then
     echo "GitHub release $tag has incomplete assets. Correct them, then retry." >&2
