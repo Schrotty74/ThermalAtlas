@@ -5,3 +5,11 @@ Build/
 dist/
 *.xcuserstate
 DerivedData/
+
+# Secrets & certificates
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.p8
