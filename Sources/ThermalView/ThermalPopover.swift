@@ -194,7 +194,7 @@ struct ThermalPopover: View {
     }
 
     private func openHomepage() {
-        openPublicURL("https://schrotty74.github.io/Portfolio/")
+        openPublicURL("https://schrotty74.github.io/apps/thermalatlas/")
     }
 
     private var manualBranch: String {
